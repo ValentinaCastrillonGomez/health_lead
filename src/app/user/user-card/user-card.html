@@ -1,0 +1,7 @@
+<article class="user-card">
+	<p><strong>Nombre:</strong> {{ user().nombre | uppercase }}</p>
+	<p><strong>Cedula:</strong> {{ user().cedula }}</p>
+	<p><strong>Telefono:</strong> {{ user().telefono }}</p>
+	<p><strong>Correo:</strong> {{ user().correo }}</p>
+	<button type="button" (click)="emitUserId()">Enviar id al padre</button>
+</article>

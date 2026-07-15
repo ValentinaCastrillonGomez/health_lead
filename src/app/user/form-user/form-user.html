@@ -1,0 +1,46 @@
+<section class="form-shell">
+	<div class="top-actions">
+		<a routerLink="/" class="nav-btn">Ver lista de usuarios</a>
+	</div>
+
+	<h1>Crear usuario</h1>
+
+	<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+		<label>
+			<span>Nombre</span>
+			<input type="text" formControlName="nombre" placeholder="Nombre completo" />
+		</label>
+		@if (userForm.controls.nombre.touched && userForm.controls.nombre.invalid) {
+			<p class="error">El nombre es obligatorio.</p>
+		}
+
+		<label>
+			<span>Cedula</span>
+			<input type="text" formControlName="cedula" placeholder="Número de cédula" />
+		</label>
+		@if (userForm.controls.cedula.touched && userForm.controls.cedula.invalid) {
+			<p class="error">La cédula es obligatoria.</p>
+		}
+
+		<label>
+			<span>Telefono</span>
+			<input type="tel" formControlName="telefono" placeholder="Número de teléfono" />
+		</label>
+		@if (userForm.controls.telefono.touched && userForm.controls.telefono.invalid) {
+			<p class="error">El teléfono es obligatorio.</p>
+		}
+
+		<label>
+			<span>Correo</span>
+			<input type="email" formControlName="correo" placeholder="correo@ejemplo.com" />
+		</label>
+		@if (userForm.controls.correo.touched && userForm.controls.correo.invalid) {
+			<p class="error">Ingresa un correo válido.</p>
+		}
+
+		<div class="actions">
+			<button type="button" class="reset" (click)="onReset()">Resetear</button>
+			<button type="submit">Crear usuario</button>
+		</div>
+	</form>
+</section>

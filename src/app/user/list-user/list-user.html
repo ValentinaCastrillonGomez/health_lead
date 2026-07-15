@@ -1,0 +1,25 @@
+<section class="list-shell">
+	<div class="top-actions">
+		<a routerLink="/form-user" class="nav-btn">Crear usuario</a>
+	</div>
+
+	<h1>Listado de usuarios</h1>
+
+	@if (selectedUserId()) {
+		<p class="state">Id recibido del hijo: {{ selectedUserId() }}</p>
+	}
+
+	@if (isLoading()) {
+		<p class="state">Cargando usuarios...</p>
+	} @else if (errorMessage()) {
+		<p class="state error">{{ errorMessage() }}</p>
+	} @else if (users().length === 0) {
+		<p class="state">No hay usuarios registrados.</p>
+	} @else {
+		<div class="user-grid">
+			@for (user of users(); track user.cedula) {
+				<app-user-card [user]="user" (userIdSelected)="onUserIdSelected($event)"></app-user-card>
+			}
+		</div>
+	}
+</section>

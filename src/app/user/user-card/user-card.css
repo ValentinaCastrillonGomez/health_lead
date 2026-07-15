@@ -1,0 +1,29 @@
+.user-card {
+	padding: 1rem;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #f8fafc;
+}
+
+.user-card p {
+	margin: 0.25rem 0;
+	color: #334155;
+}
+
+.user-card strong {
+	color: #0f172a;
+}
+
+.user-card button {
+	margin-top: 0.75rem;
+	padding: 0.55rem 0.8rem;
+	border: 0;
+	border-radius: 8px;
+	background: #1d4ed8;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.user-card button:hover {
+	background: #1e40af;
+}
